@@ -1,0 +1,77 @@
+import random 
+
+def user_name(firstname, lastname, email):
+    firstname = "".join(firstname.lower().split())
+    lastname = "".join(lastname.lower().split())
+    email = "".join(email.lower().split())
+
+    usernames = set()
+
+
+    #basic combination
+    usernames.add(firstname + lastname)
+    usernames.add(firstname[0] + lastname)
+    usernames.add(firstname + lastname[0])
+    usernames.add(firstname + "." + lastname)
+    usernames.add(firstname[0] + "." + lastname)
+    usernames.add(firstname + "." + lastname[0])
+    usernames.add(email)
+
+    for i in range(1, 100):
+        random_num = random.randint(1, i)
+        usernames.add(firstname + lastname + str(random_num))
+        usernames.add(firstname + str(random_num) + lastname)
+        usernames.add(firstname + "." + lastname + str(random_num))
+        usernames.add(firstname[0] + "." + lastname + str(random_num))
+        usernames.add(firstname + "." + lastname[0] + str(random_num))
+        usernames.add(email + str(random_num))
+        usernames.add(str(random_num) + email) 
+        usernames.add(email + "." + str(random))
+        usernames.add(str(random_num) + "." + email)   
+     
+
+     #special characters
+
+    special_characters = "!@#$%^&*()_+-=[]{}|;:,.<>?/~`"
+    for char in special_characters:
+        usernames.add(firstname + char + lastname)
+        usernames.add(firstname[0] + char + lastname)
+        usernames.add(firstname + char + lastname[0])
+        usernames.add(firstname + char + "." + lastname)
+        usernames.add(firstname[0] + char + "." + lastname)
+        usernames.add(firstname + char + "." + lastname[0])
+        usernames.add(char + "." + email)
+        usernames.add(char + email)
+        usernames.add(email + char)
+        usernames.add(email + "." + char )
+
+    
+    #random combinations
+
+    for i in range(1, 100):
+        random_num = random.randint(1, i)
+        char = random.choice(special_characters)
+        usernames.add ( firstname + char + lastname + str(random_num))
+        usernames.add(firstname[0] + char + lastname + str(random_num))
+        usernames.add(firstname + char + lastname[0] + str(random_num))
+        usernames.add(firstname + char + "." + lastname + str(random_num))
+        usernames.add(firstname[0] + char + "." + lastname + str(random_num))
+        usernames.add(firstname + char + "." + lastname[0] + str(random_num)) 
+        usernames.add(char + email + str(random_num)) 
+        usernames.add(char + email + "." + str(random_num))
+        usernames.add(str(random_num ) + char + email)
+        usernames.add( email + char +  str(random_num))   
+        usernames.add( char + str(random_num) + "." + email )
+        usernames.add(email + "." + char + str(random_num))
+
+    return usernames
+    
+firstname = input("Enter your first name: ")
+lastname = input("Enter your last name: ")
+email = input ("Enter your email : ")
+username = user_name(firstname, lastname, email)
+
+with open("example.txt", "w") as file:  #   This writes or ovr writes a file
+    for name in username:
+        file.write(name + "\n")
+    
